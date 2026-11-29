@@ -14,6 +14,8 @@ In Python, every value has a *type*.
 
 The type decides what you can do with the value.
 
+**Read the docs:** [Text sequence type str](https://docs.python.org/3.12/library/stdtypes.html#textseq), [Numeric types](https://docs.python.org/3.12/library/stdtypes.html#numeric-types-int-float-complex)
+
 ## Text is not a number
 
 "5701" with quotes is text.
@@ -25,6 +27,8 @@ You can add 1 to the number. Adding 1 to the text is an error.
 Python never converts for you. You convert on purpose, with int("5701").
 
 *Think:* a log file is read as text. When does its pid become a number?
+
+**Read the docs:** [int()](https://docs.python.org/3.12/library/functions.html#int)
 
 ## A name is a label
 
@@ -46,6 +50,8 @@ line[24:] is everything from character 24 to the end.
 
 *Think:* this is substring() in SQL, with different spelling. What would line[0:4] give for "2026-11-04"?
 
+**Read the docs:** [Python tutorial: Text (strings and slicing)](https://docs.python.org/3.12/tutorial/introduction.html#text)
+
 ## Cutting at a separator
 
 text.split(":", 1) cuts the text at the first colon only.
@@ -55,6 +61,8 @@ You get back two pieces.
 The 1 matters. Log messages often contain more colons, and you only want the first cut.
 
 text.strip() removes spaces from both ends.
+
+**Read the docs:** [str.split](https://docs.python.org/3.12/library/stdtypes.html#str.split), [str.strip](https://docs.python.org/3.12/library/stdtypes.html#str.strip)
 
 ## Lists hold many things
 
@@ -66,6 +74,8 @@ You walk through it with a for loop, one item at a time.
 
 It's like a cursor over a result set.
 
+**Read the docs:** [Python tutorial: Lists](https://docs.python.org/3.12/tutorial/introduction.html#lists)
+
 ## Dictionaries look things up
 
 A *dictionary* maps a key to a value: {"pid": 5701, "severity": "FATAL"}.
@@ -76,6 +86,8 @@ A list of dictionaries is a table. Each dictionary is a row.
 
 *Think:* if each log line becomes a dictionary, what does the whole log become?
 
+**Read the docs:** [Python tutorial: Dictionaries](https://docs.python.org/3.12/tutorial/datastructures.html#dictionaries)
+
 ## Asking politely
 
 record["pid"] on a missing key is an error: *KeyError*.
@@ -84,6 +96,8 @@ counts.get("FATAL", 0) asks politely: give me the value, or 0 if there isn't one
 
 That one habit is how you count things. And counting things is GROUP BY.
 
+**Read the docs:** [dict.get](https://docs.python.org/3.12/library/stdtypes.html#dict.get)
+
 ## A function does one job
 
 def parse_line(line): starts a *function* called parse_line.
@@ -91,6 +105,8 @@ def parse_line(line): starts a *function* called parse_line.
 It takes an input, does one job, and hands a result back.
 
 Small functions are what make testing possible. You can't test "the agent". You can test parse_line.
+
+**Read the docs:** [Python tutorial: Defining Functions](https://docs.python.org/3.12/tutorial/controlflow.html#defining-functions)
 
 ## Return is not print
 
@@ -101,6 +117,8 @@ Small functions are what make testing possible. You can't test "the agent". You 
 A tool must return. The thing calling it is your agent loop, not a person.
 
 *Think:* if a tool only prints, what does the agent loop receive?
+
+**Read the docs:** [The return statement](https://docs.python.org/3.12/reference/simple_stmts.html#the-return-statement)
 
 ## When something breaks
 
@@ -113,6 +131,8 @@ TypeError: the wrong type.
 KeyError: a missing dictionary key.
 
 FileNotFoundError: no such file.
+
+**Read the docs:** [Python tutorial: Errors and Exceptions](https://docs.python.org/3.12/tutorial/errors.html)
 
 ## Reading the error
 
@@ -134,6 +154,8 @@ Your agent loop sends a tool's error message to the model. So a clear message is
 
 *Think:* "not enough values to unpack" or "not a PostgreSQL log line": which one helps?
 
+**Read the docs:** [Python tutorial: Raising Exceptions](https://docs.python.org/3.12/tutorial/errors.html#raising-exceptions), [Python tutorial: Handling Exceptions](https://docs.python.org/3.12/tutorial/errors.html#handling-exceptions)
+
 ## A test is a promise
 
 A test is a small function that calls your code and says what must be true.
@@ -141,6 +163,8 @@ A test is a small function that calls your code and says what must be true.
 assert parse_line(LINE)["pid"] == 5701
 
 pytest runs every function whose name starts with test_, and tells you which promises held.
+
+**Read the docs:** [pytest docs: Get Started](https://docs.pytest.org/en/stable/getting-started.html)
 
 ## Why tests matter here
 

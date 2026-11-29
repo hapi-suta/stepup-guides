@@ -18,6 +18,8 @@
 
 That is the whole idea. Frameworks add features on top, but this is the engine inside all of them.
 
+**Read the docs:** [Claude docs: Tool use with Claude](https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview)
+
 ---
 
 ## Step 1 - Go to the course folder
@@ -144,6 +146,8 @@ Read it in five parts.
 | `print(f"turns: ...")` | How many turns it took, why it stopped, what it cost |
 | `log.write(...)` to `logs/runs.jsonl` | One line per run: question, turns, stop reason, tokens, cost |
 
+**Read the docs:** [Claude docs: Handle tool calls](https://platform.claude.com/docs/en/agents-and-tools/tool-use/handle-tool-calls), [Claude API reference: Messages](https://platform.claude.com/docs/en/api/messages)
+
 ---
 
 ## Step 3 - Count the lines
@@ -208,6 +212,8 @@ Expected output (yours will differ):
 ```
 
 This is the evidence of what the agent actually did, separate from what it said. If an agent ever claims "I checked the disk" and this log has no `disk_usage` line, it did not check.
+
+**Read the docs:** [json module](https://docs.python.org/3.12/library/json.html)
 
 ---
 

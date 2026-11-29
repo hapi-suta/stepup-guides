@@ -74,6 +74,8 @@ def load_log(path=LOG_FILE):
 | `records.append(parse_line(line))` | Calls your function from Build 01 and adds the dictionary to the end of the list |
 | `return records` | Hands back the whole list. It is indented once, so it runs after the loop has finished, not inside it |
 
+**Read the docs:** [Python tutorial: Reading and Writing Files](https://docs.python.org/3.12/tutorial/inputoutput.html#reading-and-writing-files), [The with statement](https://docs.python.org/3.12/reference/compound_stmts.html#the-with-statement), [Python tutorial: for statements](https://docs.python.org/3.12/tutorial/controlflow.html#for-statements), [str.rstrip](https://docs.python.org/3.12/library/stdtypes.html#str.rstrip)
+
 ---
 
 ## Step 3 - Load the log
@@ -137,6 +139,8 @@ Expected output (yours will differ):
 
 Leave the Python prompt open for the next step.
 
+**Read the docs:** [Python tutorial: Lists](https://docs.python.org/3.12/tutorial/introduction.html#lists), [Python tutorial: for statements](https://docs.python.org/3.12/tutorial/controlflow.html#for-statements)
+
 ---
 
 ## Step 6 - Count with a dictionary, by hand
@@ -169,6 +173,8 @@ KeyError: 'PANIC'
 ```
 
 Square brackets on a missing key raise `KeyError`. `.get()` with a default never does. Counting needs `.get()`, because the first time you see a severity it is not in the dictionary yet.
+
+**Read the docs:** [Python tutorial: Dictionaries](https://docs.python.org/3.12/tutorial/datastructures.html#dictionaries), [dict.get](https://docs.python.org/3.12/library/stdtypes.html#dict.get)
 
 ---
 
@@ -250,6 +256,8 @@ Expected output (yours will differ):
 
 `LOG` and `FATAL` both have 5. They stay in the order they had before the sort. Remember that: in Build 04 you will have to decide what happens on a tie.
 
+**Read the docs:** [sorted()](https://docs.python.org/3.12/library/functions.html#sorted), [Python HOWTO: Sorting Techniques](https://docs.python.org/3.12/howto/sorting.html), [Python tutorial: Lambda Expressions](https://docs.python.org/3.12/tutorial/controlflow.html#lambda-expressions)
+
 ---
 
 ## Step 11 - Add severity_summary to your file
@@ -276,6 +284,8 @@ def severity_summary():
 | `for severity, count in sorted(...)` | Loops over the sorted pairs and unpacks each pair into two names |
 | `f"{severity}={count}"` | An **f-string**: text with values dropped in where the braces are, giving `FATAL=5` |
 | `" ".join(parts)` | Glues the list of strings into one string with a space between them |
+
+**Read the docs:** [Python tutorial: Formatted String Literals](https://docs.python.org/3.12/tutorial/inputoutput.html#formatted-string-literals), [str.join](https://docs.python.org/3.12/library/stdtypes.html#str.join)
 
 ---
 

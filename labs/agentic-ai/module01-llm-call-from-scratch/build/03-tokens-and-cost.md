@@ -22,6 +22,8 @@ Output costs five times more than input. A short question with a long answer is 
 
 DBA analogy: this is capacity planning. You would never size a server without knowing the cost of one query times the number of queries per day. AI is the same: cost per call times calls per day. An agent that makes 10 calls per question at $0.0005 each costs $0.005 per question, and $5 per thousand questions.
 
+**Read the docs:** [Claude docs: Pricing](https://platform.claude.com/docs/en/about-claude/pricing)
+
 ---
 
 ## Step 1 - Go to the course folder
@@ -103,6 +105,8 @@ Only the new lines are explained here. Everything else is the same as `first_cal
 | `print(f"cost of this call: ${cost:.6f}")` | An **f-string** puts a value inside text. `:.6f` means "show 6 decimal places" |
 | `"cost_usd": round(cost, 8)` | The log line now carries the cost too |
 
+**Read the docs:** [Claude docs: Token counting](https://platform.claude.com/docs/en/build-with-claude/token-counting), [Claude API reference: Messages](https://platform.claude.com/docs/en/api/messages)
+
 ---
 
 ## Step 3 - Ask a question and see its price
@@ -153,6 +157,8 @@ cost of this call: $0.000013
 
 The answer stops mid-word and `stop reason` is now `max_tokens`, not `end_turn`. The model did not choose to stop: the cap stopped it. A program must check `stop_reason` before trusting an answer, the same way you check a backup's exit code before trusting the backup.
 
+**Read the docs:** [Claude docs: Stop reasons](https://platform.claude.com/docs/en/build-with-claude/handling-stop-reasons)
+
 ---
 
 ## Step 5 - Add up what your log says you spent
@@ -172,6 +178,8 @@ Expected output (yours will differ):
 ```
 
 This is a tiny version of a cost report from your own logs, like summing `pg_stat_statements.total_exec_time` to see where the time went.
+
+**Read the docs:** [python -c](https://docs.python.org/3.12/using/cmdline.html#cmdoption-c), [json module](https://docs.python.org/3.12/library/json.html)
 
 ---
 
@@ -193,3 +201,6 @@ Expected output (yours will differ):
 ```
 
 The proxy's number counts **every** call ever made with your key, including the Build 02 calls that did not log a cost, so it is usually higher than your log total. It can also be a little behind your last call, because the proxy writes spend in batches about once a minute. Run the command again a minute later and it catches up. The proxy is the source of truth for your $5 cap: once `spend` reaches `max_budget`, every call is refused until Prof. Happy raises it.
+
+**Read the docs:** [LiteLLM docs: Virtual keys](https://docs.litellm.ai/docs/proxy/virtual_keys)
+

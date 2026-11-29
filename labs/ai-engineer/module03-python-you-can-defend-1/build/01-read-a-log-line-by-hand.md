@@ -46,6 +46,8 @@ Type "help", "copyright", "credits" or "license" for more information.
 
 `>>>` means Python is waiting for you. In the steps below, lines to type are shown with `>>>` in front. Type only what comes after it, one line at a time, pressing `Enter` after each.
 
+**Read the docs:** [Python tutorial: Using the Python Interpreter](https://docs.python.org/3.12/tutorial/interpreter.html)
+
 ---
 
 ## Step 3 - Put one log line in a name
@@ -70,6 +72,8 @@ Expected output (yours will differ):
 ```
 
 `str` is a string: text. Everything read from a log file starts as a string.
+
+**Read the docs:** [type()](https://docs.python.org/3.12/library/functions.html#type), [len()](https://docs.python.org/3.12/library/functions.html#len), [PostgreSQL docs: log_line_prefix](https://www.postgresql.org/docs/current/runtime-config-logging.html#GUC-LOG-LINE-PREFIX)
 
 ---
 
@@ -101,6 +105,8 @@ Expected output (yours will differ):
 
 The timestamp is always the first 23 characters of a line in this log, so `line[:23]` is the timestamp and `line[24:]` is everything after the space that follows it.
 
+**Read the docs:** [Python tutorial: Text (strings and slicing)](https://docs.python.org/3.12/tutorial/introduction.html#text)
+
 ---
 
 ## Step 5 - Cut the string at a separator
@@ -128,6 +134,8 @@ Expected output (yours will differ):
 >>> rest
 'FATAL:  password authentication failed for user "report_user"'
 ```
+
+**Read the docs:** [str.split](https://docs.python.org/3.12/library/stdtypes.html#str.split)
 
 ---
 
@@ -165,6 +173,8 @@ TypeError: can only concatenate str (not "int") to str
 
 That `TypeError` is Python refusing to guess. `'5701'` in quotes is text, `5701` without quotes is a number. Read the last line of the error: it names exactly what went wrong.
 
+**Read the docs:** [int()](https://docs.python.org/3.12/library/functions.html#int), [TypeError](https://docs.python.org/3.12/library/exceptions.html#TypeError)
+
 ---
 
 ## Step 7 - Split the severity from the message
@@ -192,6 +202,8 @@ Expected output (yours will differ):
 ```
 
 You have now taken the line apart into four pieces: `stamp`, `pid`, `severity` and the stripped message.
+
+**Read the docs:** [str.strip](https://docs.python.org/3.12/library/stdtypes.html#str.strip), [PostgreSQL docs: Message severity levels](https://www.postgresql.org/docs/current/runtime-config-logging.html#RUNTIME-CONFIG-SEVERITY-LEVELS)
 
 ---
 
@@ -239,6 +251,8 @@ def parse_line(line):
 | `"pid": int(pid_part[1:])` | The process ID, converted to a number on the way out |
 | Indentation | Python uses indentation to know what belongs to the function. Every line of the body is indented four spaces |
 
+**Read the docs:** [Python tutorial: Defining Functions](https://docs.python.org/3.12/tutorial/controlflow.html#defining-functions), [Python tutorial: Dictionaries](https://docs.python.org/3.12/tutorial/datastructures.html#dictionaries)
+
 ---
 
 ## Step 10 - Call your function
@@ -258,6 +272,8 @@ Expected output (yours will differ):
 ```
 
 If you get `IndentationError` or `SyntaxError`, read the line number in the message, open the file with `vi logparse.py` and compare that line with Step 9.
+
+**Read the docs:** [python -c](https://docs.python.org/3.12/using/cmdline.html#cmdoption-c), [Python tutorial: Using the Python Interpreter](https://docs.python.org/3.12/tutorial/interpreter.html)
 
 ---
 

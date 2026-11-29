@@ -24,6 +24,8 @@ An LLM call is a request and a response, like running one query against a remote
 
 Tokens are the unit the model reads and writes. A token is roughly three quarters of an English word. You pay per token, separately for tokens in and tokens out.
 
+**Read the docs:** [Claude docs: Using the Messages API](https://platform.claude.com/docs/en/build-with-claude/working-with-messages)
+
 ---
 
 ## Step 1 - Go to the course folder
@@ -99,6 +101,8 @@ This writes the whole program into `first_call.py` in one paste (the same `cat >
 
 Python cares about indentation: the lines inside `create(` and inside `with` are indented with spaces. Paste the block exactly as shown.
 
+**Read the docs:** [Claude API reference: Messages](https://platform.claude.com/docs/en/api/messages), [Claude docs: Python SDK](https://platform.claude.com/docs/en/cli-sdks-libraries/sdks/python), [os.environ](https://docs.python.org/3.12/library/os.html#os.environ)
+
 ---
 
 ## Step 3 - Run it
@@ -142,6 +146,8 @@ Expected output (yours will differ):
 ```
 
 This line is your **audit trail**. As a DBA you would never run a production job without a log, and AI programs are no different: in later modules, these logs are how you prove what an agent did, what it cost, and why it stopped.
+
+**Read the docs:** [json module](https://docs.python.org/3.12/library/json.html)
 
 ---
 

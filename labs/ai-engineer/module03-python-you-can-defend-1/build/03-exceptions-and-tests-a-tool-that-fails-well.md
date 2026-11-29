@@ -64,6 +64,8 @@ This is a **traceback**. Read it from the bottom up:
 
 The error is true but useless to anyone who did not write the function. It talks about unpacking. The real problem is that the input was not a log line.
 
+**Read the docs:** [Python tutorial: Errors and Exceptions](https://docs.python.org/3.12/tutorial/errors.html)
+
 ---
 
 ## Step 3 - Fail early with a clear message
@@ -89,6 +91,8 @@ Add two lines as the **first two lines inside** `parse_line`, directly under the
 | `{line!r}` | Puts the offending text into the message, in quotes, so invisible characters such as tabs show up |
 
 `ValueError` is the standard exception for "right type, wrong value". The input is a string, as expected, but not a string this function can use.
+
+**Read the docs:** [Python tutorial: Raising Exceptions](https://docs.python.org/3.12/tutorial/errors.html#raising-exceptions), [ValueError](https://docs.python.org/3.12/library/exceptions.html#ValueError)
 
 ---
 
@@ -135,6 +139,8 @@ FileNotFoundError: [Errno 2] No such file or directory: '/no/such/file.log'
 
 You did not write this error. Python's `open()` raised it, and its message is already clear, so you leave it alone. `FileNotFoundError` is a kind of `OSError`, which your agent loop catches.
 
+**Read the docs:** [FileNotFoundError](https://docs.python.org/3.12/library/exceptions.html#FileNotFoundError)
+
 ---
 
 ## Step 6 - Start the Python prompt
@@ -171,6 +177,8 @@ tool failed: ValueError("not a PostgreSQL log line: 'garbage'")
 
 That one line is everything the model learns about the failure. Before Step 3 it would have read `ValueError('not enough values to unpack (expected 2, got 1)')`.
 
+**Read the docs:** [Python tutorial: Handling Exceptions](https://docs.python.org/3.12/tutorial/errors.html#handling-exceptions)
+
 ---
 
 ## Step 8 - Add pytest to the project's requirements
@@ -182,6 +190,8 @@ echo 'pytest==9.2.0' >> requirements.txt
 ```
 
 `>>` appends one line to the end of `requirements.txt` (one `>` would overwrite the file). `pytest==9.2.0` pins the exact version, so everyone who installs this project gets the same test runner.
+
+**Read the docs:** [pip: Requirements file format](https://pip.pypa.io/en/stable/reference/requirements-file-format/)
 
 ---
 
@@ -202,6 +212,8 @@ Expected output (yours will differ):
 Installing collected packages: pygments, pluggy, packaging, iniconfig, pytest
 Successfully installed iniconfig-2.3.1 packaging-26.3 pluggy-1.7.0 pygments-2.21.0 pytest-9.2.0
 ```
+
+**Read the docs:** [pip install reference](https://pip.pypa.io/en/stable/cli/pip_install/)
 
 ---
 
@@ -262,6 +274,8 @@ EOF
 | `with pytest.raises(ValueError):` | The claim is that the indented code **must** raise `ValueError`. If it runs without failing, the test fails |
 | `records = [{"severity": "FATAL"}, ...]` | Test data written in the test itself, so the test does not depend on the log file |
 
+**Read the docs:** [pytest docs: Get Started](https://docs.pytest.org/en/stable/getting-started.html), [pytest docs: Assertions, and pytest.raises](https://docs.pytest.org/en/stable/how-to/assert.html)
+
 ---
 
 ## Step 12 - Run the tests
@@ -282,6 +296,8 @@ Expected output (yours will differ):
 ```
 
 Each dot is a passing test. An `F` would be a failing one, followed by a report showing which claim did not hold.
+
+**Read the docs:** [pytest docs: Running tests (selecting files, -q)](https://docs.pytest.org/en/stable/how-to/usage.html), [python -m](https://docs.python.org/3.12/using/cmdline.html#cmdoption-m)
 
 ---
 

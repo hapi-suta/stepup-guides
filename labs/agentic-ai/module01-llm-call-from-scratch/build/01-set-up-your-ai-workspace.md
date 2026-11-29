@@ -18,6 +18,8 @@ Think of it like PgBouncer in front of PostgreSQL. Your app connects to the pool
 
 Your personal key is already on your server, in a file called `~/.suta-llm.env`. Prof. Happy's tooling put it there. It never appears in chat or email, and you should never paste it anywhere.
 
+**Read the docs:** [Claude docs: API overview (authentication)](https://platform.claude.com/docs/en/api/overview), [LiteLLM docs: Virtual keys](https://docs.litellm.ai/docs/proxy/virtual_keys)
+
 ---
 
 ## Step 1 - Install Python 3.12
@@ -44,6 +46,8 @@ Complete!
 ```
 
 The word `Complete!` at the end means the install worked.
+
+**Read the docs:** [Python docs: Using Python on Unix platforms](https://docs.python.org/3.12/using/unix.html)
 
 ---
 
@@ -105,6 +109,8 @@ DBA analogy: it is like giving each application its own database instead of dump
 
 This command prints nothing when it works.
 
+**Read the docs:** [Python tutorial: Virtual Environments and Packages](https://docs.python.org/3.12/tutorial/venv.html), [venv reference](https://docs.python.org/3.12/library/venv.html)
+
 ---
 
 ## Step 6 - Activate the workspace on every login
@@ -130,6 +136,8 @@ echo 'source ~/.suta-llm.env' >> ~/.bashrc
 ```
 
 Same idea as Step 6. `~/.suta-llm.env` sets three environment variables: `ANTHROPIC_BASE_URL` (the proxy address), `ANTHROPIC_API_KEY` (your personal key) and `SUTA_LLM_MODEL` (the model the course uses). The Python library reads the first two automatically, so your code never contains a key.
+
+**Read the docs:** [os.environ](https://docs.python.org/3.12/library/os.html#os.environ), [Claude docs: Python SDK](https://platform.claude.com/docs/en/cli-sdks-libraries/sdks/python)
 
 ---
 
@@ -165,6 +173,8 @@ Expected output (yours will differ):
 
 If it prints `/usr/bin/python` instead, Step 8 did not run. Run it again.
 
+**Read the docs:** [venv: How venvs work](https://docs.python.org/3.12/library/venv.html#how-venvs-work)
+
 ---
 
 ## Step 10 - Write the pinned library list
@@ -189,6 +199,8 @@ This writes a two-line file called `requirements.txt` in one command.
 
 Pinning (`==`) is the same discipline as pinning `postgresql16-server-16.4` in a build: the lab was tested with these exact versions, so a new release next month cannot quietly break it.
 
+**Read the docs:** [pip: Requirements file format](https://pip.pypa.io/en/stable/reference/requirements-file-format/)
+
 ---
 
 ## Step 11 - Install the libraries
@@ -211,6 +223,8 @@ Successfully installed annotated-types-0.8.0 anthropic-2.4.0 anyio-4.16.0 ... op
 ```
 
 A notice that a newer `pip` exists is normal. Ignore it.
+
+**Read the docs:** [pip install reference](https://pip.pypa.io/en/stable/cli/pip_install/)
 
 ---
 
@@ -236,6 +250,8 @@ Location: /home/ec2-user/agentic-ai/.venv/lib64/python3.12/site-packages
 ```
 
 `Version: 2.4.0` and a `Location` inside `agentic-ai/.venv` are the two things that matter.
+
+**Read the docs:** [pip show reference](https://pip.pypa.io/en/stable/cli/pip_show/)
 
 ---
 
@@ -288,3 +304,6 @@ Expected output (yours will differ):
 ```
 
 `key_alias` shows your student ID, `spend` is dollars used so far, and `max_budget` is your cap. Your workspace is ready.
+
+**Read the docs:** [LiteLLM docs: Virtual keys](https://docs.litellm.ai/docs/proxy/virtual_keys)
+

@@ -23,6 +23,8 @@ So "chat memory" is not memory inside the model. It is your program keeping a li
 | `assistant` | The model, in an earlier turn |
 | `system` (a separate setting, not in the list) | Standing instructions for the whole conversation, like session settings in `postgresql.conf` |
 
+**Read the docs:** [Claude docs: Using the Messages API](https://platform.claude.com/docs/en/build-with-claude/working-with-messages)
+
 ---
 
 ## Step 1 - Go to the course folder
@@ -157,6 +159,8 @@ EOF
 | `history.append({"role": "assistant", "content": reply})` | Add the model's answer to the list too, so the next call sees it |
 | `"turn": len(history) // 2` | Each turn adds two messages (yours and the model's), so the turn number is the list length divided by 2. `//` divides and drops the remainder |
 | The three `ask(...)` lines | Three turns of one conversation |
+
+**Read the docs:** [Claude API reference: Messages](https://platform.claude.com/docs/en/api/messages), [Claude docs: Prompting best practices (system prompts and roles)](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices)
 
 ---
 
