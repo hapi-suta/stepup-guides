@@ -1,0 +1,98 @@
+{
+  "1": {
+    "type": "manual",
+    "done": "they are in ~/agentic-ai"
+  },
+  "2": {
+    "type": "ssh",
+    "check": "cd ~/agentic-ai && test \"$(wc -l < data/alarms.jsonl)\" -eq 5 && ~/agentic-ai/.venv/bin/python -c \"import json,sys; rows=[json.loads(l) for l in open('data/alarms.jsonl', encoding='utf-8')]; sys.exit(sum('NewStateValue' in r for r in rows) != 4)\"",
+    "hint": "data/alarms.jsonl should have the five alarm lines from Step 2, each valid JSON; paste the whole block again.",
+    "done": "the alarm data is in place"
+  },
+  "3": {
+    "type": "manual",
+    "done": "they are at the Python >>> prompt"
+  },
+  "4": {
+    "type": "manual",
+    "done": "they parsed an alarm with json.loads, read a nested key, and saw true and null from json.dumps"
+  },
+  "5": {
+    "type": "manual",
+    "done": "they saw JSONDecodeError for single quotes"
+  },
+  "6": {
+    "type": "manual",
+    "done": "they saw KeyError: 'NewStateValue' on a line that parsed fine, and can say why parsing is not validating"
+  },
+  "7": {
+    "type": "manual",
+    "done": "they left the Python prompt"
+  },
+  "8": {
+    "type": "manual",
+    "done": "they saw /tmp/other.log printed from the environment"
+  },
+  "9": {
+    "type": "ssh",
+    "check": "cd ~/agentic-ai && ~/agentic-ai/.venv/bin/python -m py_compile config.py && grep -q 'def load_config' config.py",
+    "hint": "config.py is missing or does not compile. Run `python -m py_compile config.py` and read the line number, then compare with Step 9.",
+    "done": "config.py defines load_config"
+  },
+  "10": {
+    "type": "ssh",
+    "check": "cd ~/agentic-ai && env -u PGONCALL_LOG -u PGONCALL_CONFIG echo IyBJbnN0cnVjdG9yIGNoZWNrIGZvciBsb2FkX2NvbmZpZy4gUnVucyBhZ2FpbnN0IHRoZSBsZWFybmVyJ3MgY29kZSB3aXRoIGNhc2VzIHRoZXkgbmV2ZXIKIyBzYXc7IHRoZWlyIG93biB0ZXN0IGZpbGUgcGxheXMgbm8gcGFydC4KaW1wb3J0IGpzb24KaW1wb3J0IG9zCmltcG9ydCBzeXMKaW1wb3J0IHRlbXBmaWxlCmZyb20gcGF0aGxpYiBpbXBvcnQgUGF0aAoKc3lzLnBhdGguaW5zZXJ0KDAsICIuIikKdHJ5OgogICAgZnJvbSBwZ29uY2FsbCBpbXBvcnQgY29uZmlnIGFzIG1vZApleGNlcHQgSW1wb3J0RXJyb3I6CiAgICBpbXBvcnQgY29uZmlnIGFzIG1vZAoKd29yayA9IFBhdGgodGVtcGZpbGUubWtkdGVtcChwcmVmaXg9ImNvbmZpZy1jaGVjay0iKSkKZmFpbHMgPSBbXQpIT01FX0xPRyA9IHN0cihQYXRoLmhvbWUoKSAvICJhZ2VudGljLWFpIiAvICJkYXRhIiAvICJwb3N0Z3Jlc3FsLmxvZyIpCgoKZGVmIHdpdGhfY29uZmlnKHNldHRpbmdzLCBlbnZfbG9nPU5vbmUsIHJhdz1Ob25lKToKICAgIHBhdGggPSB3b3JrIC8gZiJje2xlbihvcy5saXN0ZGlyKHdvcmspKX0uanNvbiIKICAgIGlmIHJhdyBpcyBub3QgTm9uZToKICAgICAgICBwYXRoLndyaXRlX3RleHQocmF3LCBlbmNvZGluZz0idXRmLTgiKQogICAgZWxpZiBzZXR0aW5ncyBpcyBub3QgTm9uZToKICAgICAgICBwYXRoLndyaXRlX3RleHQoanNvbi5kdW1wcyhzZXR0aW5ncyksIGVuY29kaW5nPSJ1dGYtOCIpCiAgICBvcy5lbnZpcm9uWyJQR09OQ0FMTF9DT05GSUciXSA9IHN0cihwYXRoKQogICAgb3MuZW52aXJvbi5wb3AoIlBHT05DQUxMX0xPRyIsIE5vbmUpCiAgICBpZiBlbnZfbG9nIGlzIG5vdCBOb25lOgogICAgICAgIG9zLmVudmlyb25bIlBHT05DQUxMX0xPRyJdID0gZW52X2xvZwogICAgcmV0dXJuIG1vZC5sb2FkX2NvbmZpZygpCgoKZGVmIHJlamVjdHMoc2V0dGluZ3M9Tm9uZSwgcmF3PU5vbmUsIHdvcmQ9Tm9uZSk6CiAgICB0cnk6CiAgICAgICAgd2l0aF9jb25maWcoc2V0dGluZ3MsIHJhdz1yYXcpCiAgICBleGNlcHQgVmFsdWVFcnJvciBhcyBlOgogICAgICAgIHJldHVybiB3b3JkIGlzIE5vbmUgb3Igd29yZCBpbiBzdHIoZSkKICAgIHJldHVybiBGYWxzZQoKCmRlZiBjaGVjayhuYW1lLCBmbik6CiAgICB0cnk6CiAgICAgICAgaWYgbm90IGZuKCk6CiAgICAgICAgICAgIGZhaWxzLmFwcGVuZChuYW1lKQogICAgZXhjZXB0IEV4Y2VwdGlvbiBhcyBlOiAgIyBub3FhOiBCTEUwMDEKICAgICAgICBmYWlscy5hcHBlbmQoZiJ7bmFtZX0gKHt0eXBlKGUpLl9fbmFtZV9ffToge2V9KSIpCgoKY2hlY2soIm5vIGZpbGUgZ2l2ZXMgbG9nX2ZpbGUgYW5kIHRvcCAzIiwKICAgICAgbGFtYmRhOiB3aXRoX2NvbmZpZyhOb25lKSA9PSB7ImxvZ19maWxlIjogSE9NRV9MT0csICJ0b3AiOiAzfSkKY2hlY2soImZpbGUgc2V0cyBsb2dfZmlsZSwgdG9wIHN0YXlzIDMiLAogICAgICBsYW1iZGE6IHdpdGhfY29uZmlnKHsibG9nX2ZpbGUiOiAiL3Nydi9wZy5sb2cifSkgPT0geyJsb2dfZmlsZSI6ICIvc3J2L3BnLmxvZyIsICJ0b3AiOiAzfSkKY2hlY2soIlBHT05DQUxMX0xPRyB3aW5zIG92ZXIgdGhlIGZpbGUiLAogICAgICBsYW1iZGE6IHdpdGhfY29uZmlnKHsibG9nX2ZpbGUiOiAiL3Nydi9wZy5sb2ciLCAidG9wIjogN30sIGVudl9sb2c9Ii9lbnYvcGcubG9nIikKICAgICAgPT0geyJsb2dfZmlsZSI6ICIvZW52L3BnLmxvZyIsICJ0b3AiOiA3fSkKY2hlY2soInVua25vd24gc2V0dGluZyByZWplY3RlZCBhbmQgbmFtZWQiLCBsYW1iZGE6IHJlamVjdHMoeyJsb2dmaWxlIjogIi94In0sIHdvcmQ9ImxvZ2ZpbGUiKSkKY2hlY2soImEgcGFzc3dvcmQgc2V0dGluZyBpcyByZWplY3RlZCIsIGxhbWJkYTogcmVqZWN0cyh7InBhc3N3b3JkIjogIngifSwgd29yZD0icGFzc3dvcmQiKSkKY2hlY2soInRvcCBhcyB0ZXh0IHJlamVjdGVkIiwgbGFtYmRhOiByZWplY3RzKHsidG9wIjogIjMifSwgd29yZD0idG9wIikpCmNoZWNrKCJuZWdhdGl2ZSB0b3AgcmVqZWN0ZWQiLCBsYW1iZGE6IHJlamVjdHMoeyJ0b3AiOiAtMX0pKQpjaGVjaygiYnJva2VuIEpTT04gcmVqZWN0ZWQiLCBsYW1iZGE6IHJlamVjdHMocmF3PSd7InRvcCI6IDUsfScpKQoKCmRlZiBmcmVzaF9jb3B5KCk6CiAgICBmaXJzdCA9IHdpdGhfY29uZmlnKE5vbmUpCiAgICBmaXJzdFsidG9wIl0gPSA5OQogICAgcmV0dXJuIHdpdGhfY29uZmlnKE5vbmUpWyJ0b3AiXSA9PSAzCgoKY2hlY2soImVhY2ggY2FsbCByZXR1cm5zIGEgZnJlc2ggY29weSBvZiB0aGUgZGVmYXVsdHMiLCBmcmVzaF9jb3B5KQpmb3IgZiBpbiBmYWlsczoKICAgIHByaW50KCJGQUlMOiIsIGYpCnN5cy5leGl0KDEgaWYgZmFpbHMgZWxzZSAwKQo= | base64 -d | ~/agentic-ai/.venv/bin/python -",
+    "hint": "load_config should give the defaults with no file, let the file override them and PGONCALL_LOG override the file, and reject unknown settings, a text top and broken JSON. Compare config.py with Step 9; the check names the case that failed.",
+    "done": "load_config passes the instructor's unseen cases for all three layers and the validation"
+  },
+  "11": {
+    "type": "ssh",
+    "check": "cd ~/agentic-ai && ~/agentic-ai/.venv/bin/python -c \"import json,sys; sys.exit(json.load(open('pgoncall.json')) != {'top': 5})\"",
+    "hint": "Inside ~/agentic-ai run: echo '{\"top\": 5}' > pgoncall.json",
+    "done": "pgoncall.json sets top to 5"
+  },
+  "12": {
+    "type": "manual",
+    "done": "they saw log_file from the environment and top from the file"
+  },
+  "13": {
+    "type": "ssh",
+    "check": "cd ~/agentic-ai && ~/agentic-ai/.venv/bin/python -c \"import json,sys; sys.exit(json.load(open('pgoncall.json')) != {'top': '5'})\"",
+    "hint": "Inside ~/agentic-ai run: echo '{\"top\": \"5\"}' > pgoncall.json",
+    "done": "pgoncall.json now has top as text"
+  },
+  "14": {
+    "type": "manual",
+    "done": "they saw ValueError naming top and showing '5' in quotes"
+  },
+  "15": {
+    "type": "ssh",
+    "check": "test ! -e ~/agentic-ai/pgoncall.json",
+    "hint": "Inside ~/agentic-ai run `rm pgoncall.json`.",
+    "done": "the config file is gone and the defaults apply"
+  },
+  "16": {
+    "type": "ssh",
+    "check": "cd ~/agentic-ai && test \"$(head -n 62 tests/test_config.py | sha256sum | cut -c1-64)\" = \"df0f1c03be63eb115d07049599184f90cdddb93cc6cfcd8aeaa0f7fbb47df9e2\"",
+    "hint": "tests/test_config.py must start with the eight supplied tests, unchanged; paste the whole block from Step 16 again.",
+    "done": "the supplied config tests are in place"
+  },
+  "17": {
+    "type": "ssh",
+    "check": "cd ~/agentic-ai && env -u PGONCALL_LOG -u PGONCALL_CONFIG ~/agentic-ai/.venv/bin/python -m pytest -q tests/test_config.py",
+    "hint": "Run `python -m pytest -q tests/test_config.py` and read the first failure.",
+    "done": "the config tests pass"
+  },
+  "18": {
+    "type": "ssh",
+    "check": "cd ~/agentic-ai && grep -q '^def test_password_in_config_is_rejected' tests/test_config.py && grep -A8 '^def test_password_in_config_is_rejected' tests/test_config.py | grep -q 'password' && env -u PGONCALL_LOG -u PGONCALL_CONFIG ~/agentic-ai/.venv/bin/python -m pytest -q 'tests/test_config.py::test_password_in_config_is_rejected'",
+    "hint": "Add test_password_in_config_is_rejected at the bottom of tests/test_config.py, shaped like test_unknown_setting_is_rejected. Do not give the student the body; point them at that test.",
+    "done": "they wrote a ninth config test and it passes"
+  },
+  "19": {
+    "type": "ssh",
+    "check": "cd ~/agentic-ai && env -u PGONCALL_LOG -u PGONCALL_CONFIG ~/agentic-ai/.venv/bin/python -m pytest -q && test \"$(grep -c '^def test_' tests/test_*.py | awk -F: '{s+=$2} END {print s}')\" -ge 28",
+    "hint": "Run `python -m pytest -q`. Every test must pass.",
+    "done": "the whole suite passes (28 or more tests)"
+  }
+}
