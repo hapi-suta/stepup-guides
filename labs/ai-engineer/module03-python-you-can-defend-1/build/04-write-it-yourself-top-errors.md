@@ -41,6 +41,8 @@ For the sample log the result must be:
 [('password authentication failed for user "report_user"', 3), ('sorry, too many clients already', 2), ('deadlock detected', 1)]
 ```
 
+**Read the docs:** [Python tutorial: Tuples and Sequences](https://docs.python.org/3.12/tutorial/datastructures.html#tuples-and-sequences), [Python HOWTO: Sorting Techniques](https://docs.python.org/3.12/howto/sorting.html)
+
 ---
 
 ## Step 1 - Go to the course folder
@@ -145,6 +147,8 @@ ERROR tests/test_top_errors.py
 ```
 
 This is the right failure. The function does not exist yet, so the test file cannot even import it. Writing the tests first and seeing them fail is how you know they are checking something.
+
+**Read the docs:** [pytest docs: Running tests (selecting files, -q)](https://docs.pytest.org/en/stable/how-to/usage.html)
 
 ---
 

@@ -13,6 +13,8 @@
 
 Real tools fail all the time: a path is wrong, a server is down, a permission is missing. A program that crashes on the first tool error is useless as an agent. A program that hides the error is dangerous, because the model then guesses. The right behavior is the one you built in Build 03: catch the error, log it, and tell the model.
 
+**Read the docs:** [Claude docs: Handle tool calls](https://platform.claude.com/docs/en/agents-and-tools/tool-use/handle-tool-calls)
+
 ---
 
 ## Step 1 - Go to the course folder

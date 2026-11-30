@@ -13,6 +13,8 @@
 
 The model will choose when to call these tools and with what inputs. If a tool is broken, the agent will fail in confusing ways. So you prove each tool works by hand first, the same way you would test a monitoring query in `psql` before putting it in a cron job.
 
+**Read the docs:** [Claude docs: Tool use with Claude](https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview)
+
 ---
 
 ## Step 1 - Go to the course folder
@@ -62,6 +64,8 @@ EOF
 ```
 
 Fifteen log lines in the standard PostgreSQL format: timestamp, process ID in brackets, severity (`LOG`, `WARNING`, `ERROR`, `FATAL`, `HINT`, `DETAIL`) and the message. It hides four different problems for your agent to find.
+
+**Read the docs:** [PostgreSQL docs: Message severity levels](https://www.postgresql.org/docs/current/runtime-config-logging.html#RUNTIME-CONFIG-SEVERITY-LEVELS), [PostgreSQL docs: WAL configuration (checkpoints, max_wal_size)](https://www.postgresql.org/docs/current/wal-configuration.html), [PostgreSQL docs: Deadlocks](https://www.postgresql.org/docs/current/explicit-locking.html#LOCKING-DEADLOCKS), [PostgreSQL docs: max_connections](https://www.postgresql.org/docs/current/runtime-config-connection.html#GUC-MAX-CONNECTIONS)
 
 ---
 
@@ -131,6 +135,8 @@ The file has three parts: two functions, the descriptions the model reads, and a
 | `"description"` | Plain English the model reads to decide when to use it. "Read-only" tells it this tool cannot change anything |
 | `"input_schema"` | The inputs, written as JSON Schema: their names, types (`string`, `integer`) and which are `required` |
 | `RUN = {...}` | A **dictionary** (a lookup table, like a two-column table with a primary key) from tool name to the Python function. The agent loop uses it to find the right function by name |
+
+**Read the docs:** [Claude docs: Define tools](https://platform.claude.com/docs/en/agents-and-tools/tool-use/define-tools), [shutil.disk_usage](https://docs.python.org/3.12/library/shutil.html#shutil.disk_usage)
 
 ---
 
@@ -206,3 +212,6 @@ Expected output (yours will differ):
 ```
 
 A good description is the difference between an agent that picks the right tool and one that guesses. Treat it like a column comment: write it for someone who has never seen your code.
+
+**Read the docs:** [Claude docs: Define tools](https://platform.claude.com/docs/en/agents-and-tools/tool-use/define-tools)
+

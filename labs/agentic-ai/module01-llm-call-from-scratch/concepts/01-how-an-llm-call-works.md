@@ -14,6 +14,8 @@ That is all it does. It learned this from a huge amount of writing, so "the most
 
 *Think:* if it only predicts text, can it be wrong and still sound sure?
 
+**Read the docs:** [Claude docs: Glossary](https://platform.claude.com/docs/en/about-claude/glossary)
+
 ## It cannot do anything by itself
 
 An LLM does not look things up.
@@ -34,6 +36,8 @@ That's one call.
 
 You already know this shape. It is your app sending a query to PostgreSQL and getting rows back.
 
+**Read the docs:** [Claude docs: Using the Messages API](https://platform.claude.com/docs/en/build-with-claude/working-with-messages)
+
 ## Where the call goes
 
 *The API* is the address that answers. Think of the PostgreSQL listener on port 5432.
@@ -52,6 +56,8 @@ It lives in one private file on your server. You never paste it in chat or show 
 
 *Think:* where do you keep PostgreSQL passwords today?
 
+**Read the docs:** [Claude docs: API overview (authentication)](https://platform.claude.com/docs/en/api/overview)
+
 ## What you send
 
 Three things go into every call:
@@ -61,6 +67,8 @@ Three things go into every call:
 *The system prompt:* standing instructions, like SET statement_timeout for a session.
 
 *The messages:* the conversation so far. Your question goes here.
+
+**Read the docs:** [Claude API reference: Messages](https://platform.claude.com/docs/en/api/messages)
 
 ## What comes back
 
@@ -79,6 +87,8 @@ A rough rule: 100 English words is about 130 tokens.
 Code and numbers use more tokens than plain English.
 
 *Think:* would a long SQL error message be many tokens or few?
+
+**Read the docs:** [Claude docs: Token counting](https://platform.claude.com/docs/en/build-with-claude/token-counting)
 
 ## Why tokens matter
 
@@ -100,6 +110,8 @@ A typical question here costs about one hundredth of a cent.
 
 Your $5 cap covers tens of thousands of questions like that.
 
+**Read the docs:** [Claude docs: Pricing](https://platform.claude.com/docs/en/about-claude/pricing)
+
 ## Thinking costs too
 
 The model can think before it answers.
@@ -107,6 +119,8 @@ The model can think before it answers.
 You may never see that thinking, but you pay for it as output.
 
 For simple questions, the tutorials ask it to keep its thinking short. That keeps the cost down.
+
+**Read the docs:** [Claude docs: Extended thinking](https://platform.claude.com/docs/en/build-with-claude/extended-thinking)
 
 ## It remembers nothing
 
@@ -120,6 +134,8 @@ It's like running psql -c again and again. Nothing from the last session survive
 
 *Think:* why does a long chat get more expensive with every message?
 
+**Read the docs:** [Claude docs: Using the Messages API](https://platform.claude.com/docs/en/build-with-claude/working-with-messages)
+
 ## Why it stopped
 
 *end_turn:* it finished. Use the answer.
@@ -130,6 +146,8 @@ It's like running psql -c again and again. Nothing from the last session survive
 
 *refusal:* it declined. Show that to the user. Don't just retry.
 
+**Read the docs:** [Claude docs: Stop reasons](https://platform.claude.com/docs/en/build-with-claude/handling-stop-reasons)
+
 ## Why your calls go through a proxy
 
 Calls cost real money.
@@ -139,6 +157,8 @@ SUTA's paid key stays on SUTA's server. Your server never sees it.
 Instead, you get a *personal key* that only works through the SUTA proxy.
 
 You already know this pattern. It is PgBouncer: apps talk to the pooler, and only the pooler holds the real connection.
+
+**Read the docs:** [LiteLLM docs: Virtual keys](https://docs.litellm.ai/docs/proxy/virtual_keys)
 
 ## Your $5 cap
 

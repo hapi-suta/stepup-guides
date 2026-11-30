@@ -62,6 +62,8 @@ EOF
 | `elif block.type == "tool_use":` | A `tool_use` block is a request. `elif` means "otherwise, if" |
 | `block.name, block.input, block.id` | Which tool, with which inputs, and the request ID your result must quote back |
 
+**Read the docs:** [Claude docs: Tool use with Claude](https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview), [Claude docs: Handle tool calls](https://platform.claude.com/docs/en/agents-and-tools/tool-use/handle-tool-calls)
+
 ---
 
 ## Step 3 - Ask something that needs a tool

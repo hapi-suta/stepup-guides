@@ -24,6 +24,8 @@ When it needs information, it sends back a *request*: "please run disk_usage on 
 
 Your code decides whether to run it. Then it runs it and sends the result back.
 
+**Read the docs:** [Claude docs: Tool use with Claude](https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview)
+
 ## A consultant on the phone
 
 Think of the model as a consultant on the phone.
@@ -44,6 +46,8 @@ You decide whether to do it. Your code is the person with their hands on the key
 
 *3. Your code* runs that tool with those inputs.
 
+**Read the docs:** [Claude docs: Handle tool calls](https://platform.claude.com/docs/en/agents-and-tools/tool-use/handle-tool-calls)
+
 ## One round trip, part 2
 
 *4. Your code* sends the result back, carrying the *same id*.
@@ -60,6 +64,8 @@ Send a result with the wrong id and the whole request is rejected.
 
 *Think:* what would happen if two tool results came back with their ids swapped?
 
+**Read the docs:** [Claude docs: Handle tool calls](https://platform.claude.com/docs/en/agents-and-tools/tool-use/handle-tool-calls)
+
 ## The loop
 
 Steps 2 to 5 repeat until the model stops asking for tools.
@@ -73,6 +79,8 @@ That repetition is the *agent loop*:
 3. Otherwise run every tool it asked for, and add the results to the conversation.
 
 4. Go back to 1.
+
+**Read the docs:** [Claude docs: Tool use with Claude](https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview)
 
 ## No magic
 
