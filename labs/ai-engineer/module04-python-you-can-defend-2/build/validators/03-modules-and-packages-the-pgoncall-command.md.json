@@ -1,0 +1,108 @@
+{
+  "1": {
+    "type": "manual",
+    "done": "they are in ~/agentic-ai"
+  },
+  "2": {
+    "type": "manual",
+    "done": "they listed every line that imports logparse, config or report"
+  },
+  "3": {
+    "type": "ssh",
+    "check": "test -d ~/agentic-ai/pgoncall",
+    "hint": "Inside ~/agentic-ai run `mkdir pgoncall`.",
+    "done": "the package folder exists"
+  },
+  "4": {
+    "type": "ssh",
+    "check": "cd ~/agentic-ai && test -f pgoncall/logparse.py && test -f pgoncall/config.py && test -f pgoncall/report.py && test ! -e logparse.py && test ! -e config.py && test ! -e report.py",
+    "hint": "logparse.py, config.py and report.py must all be inside pgoncall/ and no longer at the top of ~/agentic-ai. Run `ls pgoncall` and `ls *.py`.",
+    "done": "the three modules are inside the package"
+  },
+  "5": {
+    "type": "ssh",
+    "check": "test -f ~/agentic-ai/pgoncall/__init__.py",
+    "hint": "Inside ~/agentic-ai run `touch pgoncall/__init__.py`.",
+    "done": "pgoncall is a package"
+  },
+  "6": {
+    "type": "manual",
+    "done": "they saw ModuleNotFoundError during collection and can say why"
+  },
+  "7": {
+    "type": "ssh",
+    "check": "cd ~/agentic-ai && ! grep -qE '^(from|import) (logparse|config|report)\\b' *.py tests/*.py",
+    "hint": "A file still imports logparse, config or report without the package. Run the grep from Step 2 and fix each line it prints to `from pgoncall.<name> import ...`.",
+    "done": "no file imports the old module names any more"
+  },
+  "8": {
+    "type": "ssh",
+    "check": "cd ~/agentic-ai && ~/agentic-ai/.venv/bin/python -m pytest -q && ~/agentic-ai/.venv/bin/python -c 'import tools'",
+    "hint": "Run `python -m pytest -q` and read the first error. If `import tools` fails, tools.py still imports a moved module: fix it as in Step 7.",
+    "done": "every test passes from the package and tools.py still imports"
+  },
+  "9": {
+    "type": "ssh",
+    "check": "cd ~/agentic-ai && ~/agentic-ai/.venv/bin/python -m py_compile pgoncall/cli.py && grep -q 'def main' pgoncall/cli.py && grep -q '__name__ == \"__main__\"' pgoncall/cli.py",
+    "hint": "pgoncall/cli.py must define main and end with the if __name__ == \"__main__\": block from Step 9. Run `python -m py_compile pgoncall/cli.py`.",
+    "done": "pgoncall/cli.py defines main with an entry-point guard"
+  },
+  "10": {
+    "type": "ssh",
+    "check": "cd ~/agentic-ai && ~/agentic-ai/.venv/bin/python -m pgoncall.cli | grep -q 'FATAL=5'",
+    "hint": "Run `python -m pgoncall.cli` inside ~/agentic-ai and read the error.",
+    "done": "python -m pgoncall.cli prints the summary"
+  },
+  "11": {
+    "type": "ssh",
+    "check": "cd ~/agentic-ai && test -z \"$(~/agentic-ai/.venv/bin/python -c 'import pgoncall.cli')\"",
+    "hint": "Importing pgoncall.cli printed something: the print must only run inside main(), and main() only under the __name__ guard.",
+    "done": "importing the module runs nothing"
+  },
+  "12": {
+    "type": "ssh",
+    "check": "cd ~/agentic-ai && ~/agentic-ai/.venv/bin/python -c \"import sys, tomllib; d = tomllib.load(open('pyproject.toml', 'rb')); sys.exit(d['project']['name'] != 'pgoncall' or d['project']['scripts']['pgoncall'] != 'pgoncall.cli:main' or d['tool']['setuptools']['packages'] != ['pgoncall'])\"",
+    "hint": "pyproject.toml is missing, is not valid TOML, or the [project.scripts] or [tool.setuptools] lines differ from Step 12.",
+    "done": "pyproject.toml describes the package and its command"
+  },
+  "13": {
+    "type": "ssh",
+    "check": "~/agentic-ai/.venv/bin/pip show pgoncall 2>/dev/null | grep -q '^Editable project location: /home/ec2-user/agentic-ai'",
+    "hint": "Inside ~/agentic-ai, with the virtual environment active, run `pip install -e .` and read the last lines.",
+    "done": "pgoncall is installed in editable mode"
+  },
+  "14": {
+    "type": "manual",
+    "done": "they are in /tmp"
+  },
+  "15": {
+    "type": "ssh",
+    "check": "cd /tmp && ~/agentic-ai/.venv/bin/pgoncall | grep -q 'FATAL=5'",
+    "hint": "Run `pgoncall` from /tmp. If the command is not found, the virtual environment is not active or Step 13 did not finish.",
+    "done": "the pgoncall command works from another folder"
+  },
+  "16": {
+    "type": "ssh",
+    "check": "test -x /tmp/cleanroom/bin/python",
+    "hint": "Run `python3.12 -m venv /tmp/cleanroom`.",
+    "done": "the clean environment exists"
+  },
+  "17": {
+    "type": "ssh",
+    "check": "/tmp/cleanroom/bin/pip show pgoncall >/dev/null 2>&1",
+    "hint": "Run `/tmp/cleanroom/bin/pip install -q ~/agentic-ai` and read any error.",
+    "done": "pgoncall is installed in the clean environment"
+  },
+  "18": {
+    "type": "ssh",
+    "check": "cd /tmp && /tmp/cleanroom/bin/pgoncall | grep -q 'FATAL=5'",
+    "hint": "Run `/tmp/cleanroom/bin/pgoncall`. An ImportError means the package needs something it does not list.",
+    "done": "pgoncall runs from a clean environment"
+  },
+  "19": {
+    "type": "ssh",
+    "check": "test ! -e /tmp/cleanroom",
+    "hint": "Run `rm -rf /tmp/cleanroom`.",
+    "done": "the clean environment was removed"
+  }
+}

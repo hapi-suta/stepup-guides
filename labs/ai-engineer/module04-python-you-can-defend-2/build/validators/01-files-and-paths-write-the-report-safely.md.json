@@ -1,0 +1,82 @@
+{
+  "1": {
+    "type": "manual",
+    "done": "they are in ~/agentic-ai"
+  },
+  "2": {
+    "type": "manual",
+    "done": "they are at the Python >>> prompt"
+  },
+  "3": {
+    "type": "manual",
+    "done": "they built a Path with / and saw exists() True, name, suffix and parent"
+  },
+  "4": {
+    "type": "manual",
+    "done": "Path('~/agentic-ai').exists() was False and became True after expanduser()"
+  },
+  "5": {
+    "type": "manual",
+    "done": "they read 15 lines with encoding='utf-8' and saw the UnicodeDecodeError for Latin-1 bytes"
+  },
+  "6": {
+    "type": "manual",
+    "done": "they saw the report become '' as soon as it was opened with 'w'"
+  },
+  "7": {
+    "type": "manual",
+    "done": "they left the Python prompt"
+  },
+  "8": {
+    "type": "ssh",
+    "check": "test -d ~/agentic-ai/reports",
+    "hint": "Inside ~/agentic-ai run `mkdir reports`.",
+    "done": "the reports folder exists"
+  },
+  "9": {
+    "type": "ssh",
+    "check": "cd ~/agentic-ai && ~/agentic-ai/.venv/bin/python -m py_compile report.py && grep -q 'def write_report' report.py && grep -q 'os.replace' report.py",
+    "hint": "report.py is missing, does not compile, or does not use os.replace. Run `python -m py_compile report.py` and read the line number, then compare with Step 9.",
+    "done": "report.py defines write_report and swaps the file in with os.replace"
+  },
+  "10": {
+    "type": "ssh",
+    "check": "cd ~/agentic-ai && grep -q 'FATAL=5' reports/summary.txt && echo IyBJbnN0cnVjdG9yIGNoZWNrIGZvciB3cml0ZV9yZXBvcnQuIFJ1bnMgYWdhaW5zdCB0aGUgbGVhcm5lcidzIGNvZGUgd2l0aCBjYXNlcyB0aGV5IG5ldmVyCiMgc2F3OyB0aGVpciBvd24gdGVzdCBmaWxlIHBsYXlzIG5vIHBhcnQuIFVzYWdlOiBweXRob24gLSBbbW9kdWxlXSAgKGRlZmF1bHQ6IHJlcG9ydCwgb3IKIyBwZ29uY2FsbC5yZXBvcnQgb25jZSBCdWlsZCAwMyBoYXMgbW92ZWQgaXQpLgppbXBvcnQgaW1wb3J0bGliCmltcG9ydCBvcwppbXBvcnQgc3lzCmltcG9ydCB0ZW1wZmlsZQpmcm9tIHBhdGhsaWIgaW1wb3J0IFBhdGgKCnN5cy5wYXRoLmluc2VydCgwLCAiLiIpCm5hbWVzID0gc3lzLmFyZ3ZbMTpdIG9yIFsicGdvbmNhbGwucmVwb3J0IiwgInJlcG9ydCJdCndyaXRlX3JlcG9ydCA9IE5vbmUKZm9yIG5hbWUgaW4gbmFtZXM6CiAgICB0cnk6CiAgICAgICAgd3JpdGVfcmVwb3J0ID0gaW1wb3J0bGliLmltcG9ydF9tb2R1bGUobmFtZSkud3JpdGVfcmVwb3J0CiAgICAgICAgYnJlYWsKICAgIGV4Y2VwdCBJbXBvcnRFcnJvcjoKICAgICAgICBjb250aW51ZQppZiB3cml0ZV9yZXBvcnQgaXMgTm9uZToKICAgIHByaW50KCJGQUlMOiB3cml0ZV9yZXBvcnQgY291bGQgbm90IGJlIGltcG9ydGVkIGZyb20iLCAiIG9yICIuam9pbihuYW1lcykpCiAgICBzeXMuZXhpdCgxKQoKd29yayA9IFBhdGgodGVtcGZpbGUubWtkdGVtcChwcmVmaXg9InJlcG9ydC1jaGVjay0iKSkKZmFpbHMgPSBbXQoKCmRlZiBjaGVjayhuYW1lLCBmbik6CiAgICB0cnk6CiAgICAgICAgaWYgbm90IGZuKCk6CiAgICAgICAgICAgIGZhaWxzLmFwcGVuZChuYW1lKQogICAgZXhjZXB0IEV4Y2VwdGlvbiBhcyBlOiAgIyBub3FhOiBCTEUwMDEKICAgICAgICBmYWlscy5hcHBlbmQoZiJ7bmFtZX0gKHt0eXBlKGUpLl9fbmFtZV9ffToge2V9KSIpCgoKZGVmIG5ld19maWxlKCk6CiAgICB0ID0gd29yayAvICJhIiAvICJoYW5kb3Zlci50eHQiCiAgICB0LnBhcmVudC5ta2RpcigpCiAgICByID0gd3JpdGVfcmVwb3J0KCJsaW5lIG9uZVxubGluZSB0d29cbiIsIHQpCiAgICByZXR1cm4gdC5yZWFkX3RleHQoZW5jb2Rpbmc9InV0Zi04IikgPT0gImxpbmUgb25lXG5saW5lIHR3b1xuIiBhbmQgUGF0aChyKSA9PSB0CgoKZGVmIHJlcGxhY2VzKCk6CiAgICB0ID0gd29yayAvICJiLnR4dCIKICAgIHQud3JpdGVfdGV4dCgieCIgKiA1MDAwLCBlbmNvZGluZz0idXRmLTgiKQogICAgd3JpdGVfcmVwb3J0KCJzaG9ydFxuIiwgc3RyKHQpKQogICAgcmV0dXJuIHQucmVhZF90ZXh0KGVuY29kaW5nPSJ1dGYtOCIpID09ICJzaG9ydFxuIgoKCmRlZiB1bmljb2RlX29rKCk6CiAgICB0ID0gd29yayAvICJjLnR4dCIKICAgIHdyaXRlX3JlcG9ydCgiY2Fmw6kg4pyTXG4iLCB0KQogICAgcmV0dXJuIHQucmVhZF9ieXRlcygpID09ICJjYWbDqSDinJNcbiIuZW5jb2RlKCJ1dGYtOCIpCgoKZGVmIGZhaWx1cmVfa2VlcHNfb2xkKCk6CiAgICBkID0gd29yayAvICJkIgogICAgZC5ta2RpcigpCiAgICB0ID0gZCAvICJyLnR4dCIKICAgIHQud3JpdGVfdGV4dCgicHJldmlvdXMgZ29vZCByZXBvcnRcbiIsIGVuY29kaW5nPSJ1dGYtOCIpCiAgICB0cnk6CiAgICAgICAgd3JpdGVfcmVwb3J0KDEyMzQ1LCB0KQogICAgZXhjZXB0IEV4Y2VwdGlvbjogICMgbm9xYTogQkxFMDAxCiAgICAgICAgcGFzcwogICAgZWxzZToKICAgICAgICByZXR1cm4gRmFsc2UKICAgIHJldHVybiB0LnJlYWRfdGV4dChlbmNvZGluZz0idXRmLTgiKSA9PSAicHJldmlvdXMgZ29vZCByZXBvcnRcbiIgYW5kIG9zLmxpc3RkaXIoZCkgPT0gWyJyLnR4dCJdCgoKZGVmIGZhaWx1cmVfcmFpc2VzKCk6CiAgICB0cnk6CiAgICAgICAgd3JpdGVfcmVwb3J0KE5vbmUsIHdvcmsgLyAiZS50eHQiKQogICAgZXhjZXB0IFR5cGVFcnJvcjoKICAgICAgICByZXR1cm4gVHJ1ZQogICAgcmV0dXJuIEZhbHNlCgoKY2hlY2soIndyaXRlcyBhIG5ldyByZXBvcnQgYW5kIHJldHVybnMgaXRzIHBhdGgiLCBuZXdfZmlsZSkKY2hlY2soInJlcGxhY2VzIGEgbG9uZ2VyIG9sZCByZXBvcnQgY29tcGxldGVseSIsIHJlcGxhY2VzKQpjaGVjaygid3JpdGVzIFVURi04IiwgdW5pY29kZV9vaykKY2hlY2soImEgZmFpbGVkIHdyaXRlIGtlZXBzIHRoZSBvbGQgcmVwb3J0IGFuZCBsZWF2ZXMgbm8gLnRtcCBmaWxlIiwgZmFpbHVyZV9rZWVwc19vbGQpCmNoZWNrKCJhIGZhaWxlZCB3cml0ZSBzdGlsbCByYWlzZXMgdGhlIGVycm9yIiwgZmFpbHVyZV9yYWlzZXMpCmZvciBmIGluIGZhaWxzOgogICAgcHJpbnQoIkZBSUw6IiwgZikKc3lzLmV4aXQoMSBpZiBmYWlscyBlbHNlIDApCg== | base64 -d | ~/agentic-ai/.venv/bin/python - report",
+    "hint": "reports/summary.txt should hold the severity summary. If the check names a case, compare report.py with Step 9: the temporary file, the os.replace, the unlink and the raise.",
+    "done": "the report was written, and write_report passes the instructor's unseen cases (replace, UTF-8, failed write keeps the old file and leaves no .tmp)"
+  },
+  "11": {
+    "type": "ssh",
+    "check": "test -z \"$(ls -A ~/agentic-ai/reports | grep '\\.tmp$')\"",
+    "hint": "A .tmp file was left in reports/. Delete it, check that os.replace(tmp, path) runs after the with block, and run Step 10 again.",
+    "done": "no temporary file was left in reports/"
+  },
+  "12": {
+    "type": "manual",
+    "done": "they saw PermissionError for /etc/shadow and know it is an OSError like FileNotFoundError"
+  },
+  "14": {
+    "type": "ssh",
+    "check": "cd ~/agentic-ai && ~/agentic-ai/.venv/bin/python -m pytest -q tests/test_report.py",
+    "hint": "Run `python -m pytest -q tests/test_report.py` and read the first failure: it shows the claim and the two values that did not match.",
+    "done": "the write_report tests pass"
+  },
+  "15": {
+    "type": "ssh",
+    "check": "cd ~/agentic-ai && grep -q '^def test_missing_folder_raises' tests/test_report.py && grep -A8 '^def test_missing_folder_raises' tests/test_report.py | grep -q 'FileNotFoundError' && ~/agentic-ai/.venv/bin/python -m pytest -q 'tests/test_report.py::test_missing_folder_raises'",
+    "hint": "Add a test named test_missing_folder_raises at the bottom of tests/test_report.py that uses pytest.raises(FileNotFoundError). Do not give the student the body of the test; point them at Module 03 Build 03, Step 11.",
+    "done": "they wrote a sixth test of their own and it passes"
+  },
+  "16": {
+    "type": "ssh",
+    "check": "cd ~/agentic-ai && ~/agentic-ai/.venv/bin/python -m pytest -q && test \"$(grep -c '^def test_' tests/test_*.py | awk -F: '{s+=$2} END {print s}')\" -ge 19",
+    "hint": "Run `python -m pytest -q` with no file name. Every test must pass, including Module 03's.",
+    "done": "the whole suite passes (19 or more tests)"
+  },
+  "13": {
+    "type": "ssh",
+    "check": "cd ~/agentic-ai && test \"$(head -n 39 tests/test_report.py | sha256sum | cut -c1-64)\" = \"3d2b854540f55683e465def278a5fca3d0ec382ad6aea5bd14dab0e940c97f78\"",
+    "hint": "tests/test_report.py must start with the five supplied tests, unchanged; paste the whole block from Step 13 again.",
+    "done": "the supplied tests for write_report are in place"
+  }
+}
